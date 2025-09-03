@@ -1,0 +1,11 @@
+--TEST--
+php
+--TEMPLATE--
+{% php %}
+    $beans = 'jelly';
+{% endphp set beans %}
+{{ beans }}
+--DATA--
+return []
+--EXPECT--
+jelly

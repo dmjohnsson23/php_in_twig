@@ -1,0 +1,11 @@
+--TEST--
+php
+--TEMPLATE--
+{% set beans = 'pinto' %}
+{% php with context %}
+    yield $beans;
+{% endphp %}
+--DATA--
+return []
+--EXPECT--
+pinto

@@ -1,0 +1,26 @@
+--TEST--
+phpmacro using echo
+--DEPRECATION--
+Since twig/twig 3.9: Using "echo" is deprecated, use "yield" instead in "DMJohnson\PhpInTwig\PhpNode", then flag the class with #[\Twig\Attribute\YieldReady].
+--TEMPLATE--
+{% import _self as test %}
+{% from _self import test %}
+
+{% phpmacro test(a, b) -%}
+    echo $a ?? 'a';
+    ?><br /><?php
+    echo $b ?? 'b';
+    ?><br /><?php
+{%- endphpmacro %}
+
+{{ test.test() }}
+{{ test() }}
+{{ test.test(1, "c") }}
+{{ test(1, "c") }}
+--DATA--
+return []
+--EXPECT--
+a<br />b<br />
+a<br />b<br />
+1<br />c<br />
+1<br />c<br />

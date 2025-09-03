@@ -1,0 +1,30 @@
+{
+    "name": "dmjohnson/php_in_twig",
+    "description": "Tag to include plain, raw PHP code in Twig templates",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Dominick Johnson",
+            "email": "dominick.johnson@tylertech.com"
+        }
+    ],
+    "require": {
+        "twig/twig": "^3.21"
+    },
+    "require-dev": {
+        "symfony/phpunit-bridge": "^7.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "DMJohnson\\PhpInTwig\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DMJohnson\\PhpInTwig\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "simple-phpunit"
+    }
+}

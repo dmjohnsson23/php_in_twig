@@ -1,0 +1,10 @@
+--TEST--
+php
+--TEMPLATE--
+{% php with {beans:'garbonzo'} %}
+    yield $beans;
+{% endphp %}
+--DATA--
+return []
+--EXPECT--
+garbonzo

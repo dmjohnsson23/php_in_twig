@@ -1,0 +1,24 @@
+--TEST--
+phpmacro using yield
+--TEMPLATE--
+{% import _self as test %}
+{% from _self import test %}
+
+{% phpmacro test(a, b) -%}
+    yield $a ?? 'a';
+    yield '<br />';
+    yield $b ?? 'b';
+    yield '<br />';
+{%- endphpmacro %}
+
+{{ test.test() }}
+{{ test() }}
+{{ test.test(1, "c") }}
+{{ test(1, "c") }}
+--DATA--
+return []
+--EXPECT--
+a<br />b<br />
+a<br />b<br />
+1<br />c<br />
+1<br />c<br />
